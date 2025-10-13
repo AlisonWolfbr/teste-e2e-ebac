@@ -29,11 +29,11 @@ context('Exercicio - Testes End-to-end - Fluxo de pedido', () => {
     cy.get('#primary-menu > .menu-item-629 > a').click()
 
     // Volta para a página da loja
-cy.get('#primary-menu > .menu-item-629 > a').click()
+    cy.get('#primary-menu > .menu-item-629 > a').click()
 
-// Aguarda o carregamento da grade de produtos
-cy.get('[class="product-block grid"]', { timeout: 10000 })
-  .should('have.length.greaterThan', 1)
+    // Aguarda o carregamento da grade de produtos
+    cy.get('[class="product-block grid"]', { timeout: 10000 })
+    .should('have.length.greaterThan', 1)
 
 
 
@@ -94,50 +94,6 @@ cy.get('[class="product-block grid"]', { timeout: 10000 })
   })
 })
 
-
-  /// <reference types="cypress" />
-
-context('Exercicio - Testes End-to-end - Fluxo de pedido', () => {
-
-  beforeEach(() => {
-    cy.visit('http://lojaebac.ebaconline.art.br/')
-  })
-
-  it('Deve fazer um pedido na loja Ebac Shop de ponta a ponta', () => {
-    
-    cy.get('[class="product-block grid"]').first().click()
-    cy.get('.button-variable-item-Red').click()
-    cy.get('.button-variable-item-Red').click()
-    cy.get('.button-variable-item-M').click()
-    cy.get('.single_add_to_cart_button').click()
-    cy.get('.woocommerce-message').should('contain', 'foi adicionado no seu carrinho')
-
-    cy.get('.woocommerce-message > .button').click()
-    cy.get('.checkout-button').click()
-    cy.get('#billing_first_name').type('Alison')
-    cy.get('#billing_last_name').type('Gomes')
-    cy.get('#billing_address_1').type('Rua dos Testes, 123')
-cy.get('#billing_city').type('São Paulo')
-
-// Seletor invisível (forçar):
-cy.get('#billing_state').select('São Paulo', { force: true })
-
-// ou, se não funcionar, use este:
-cy.get('#select2-billing_state-container').click()
-cy.get('.select2-search__field').type('São Paulo{enter}')
-
-cy.get('#billing_postcode').type('01000-000')
-cy.get('#billing_phone').type('11999999999')
-cy.get('#billing_email').type('teste@ebac.com')
-
-
-    cy.get('#terms').check()
-    cy.get('#place_order').click()
-
-    cy.get('.woocommerce-notice').should('contain', 'Obrigado. Seu pedido foi recebido.')
-  }) 
-
-}) 
 
 
 
