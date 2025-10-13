@@ -12,6 +12,7 @@ context('Fluxo completo de pedido', () => {
     cy.adicionarProduto(1, 'Black', 'L')
     cy.adicionarProduto(2, 'Blue', 'S')
     cy.adicionarProduto(3, 'Blue', 'XL')
+    
 
     // Vai para o carrinho
     cy.get('.woocommerce-message > .button').click()
